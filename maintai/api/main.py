@@ -79,7 +79,7 @@ def predict(reading: SensorReading) -> PredictionOut:
         )
     payload = reading.model_dump()
     result = predictor.predict(payload)
-    log_prediction(payload, result, get_settings().predictions_log)
+    log_prediction(get_settings().predictions_log, payload, result)
     return PredictionOut(**result)
 
 
